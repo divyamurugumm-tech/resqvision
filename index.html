@@ -1,0 +1,37 @@
+<!doctype html>
+<!--
+  index.html
+  This is the main HTML shell for the ResQVision React application.
+  It loads our custom Google Fonts (Plus Jakarta Sans, DM Sans, JetBrains Mono),
+  sets page metadata for SEO/sharing, and mounts the React app inside #root.
+-->
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ResQVision — AI-Powered Flood Disaster Assessment &amp; Response</title>
+    <meta
+      name="description"
+      content="Detect. Assess. Respond. Transforming satellite and drone intelligence into faster, smarter emergency flood response."
+    />
+    <meta property="og:title" content="ResQVision — AI-Powered Disaster Intelligence" />
+    <meta
+      property="og:description"
+      content="Agentic AI-powered Disaster Assessment and Response System for floods."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Load Plus Jakarta Sans (headings), DM Sans (body), and JetBrains Mono (metrics) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#090707] text-white antialiased selection:bg-[#F28A4B]/30 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

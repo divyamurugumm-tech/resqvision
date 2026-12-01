@@ -1,0 +1,265 @@
+/*
+ * src/index.css
+ * Global stylesheet for ResQVision.
+ * Configures Tailwind CSS v4, custom typography variables, reusable dark-brown
+ * glassmorphism card styles, copper-to-gold gradient buttons, and SVG motion keyframes.
+ */
+@import "tailwindcss";
+
+/* Define theme font families and design tokens */
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-obsidian: #090707;
+  --color-copper: #F28A4B;
+  --color-gold: #D99A54;
+  --color-muted: #BDB5B0;
+}
+
+/* Base page styling with deep obsidian background and smooth font rendering */
+html,
+body {
+  background-color: #090707;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Reusable dark-brown radial backdrop used across pages */
+.resq-radial-canvas {
+  background-color: #090707;
+  background-image:
+    radial-gradient(circle at 18% 72%, rgba(242, 138, 75, 0.16) 0%, rgba(42, 22, 12, 0.25) 32%, transparent 62%),
+    radial-gradient(circle at 80% 44%, rgba(217, 154, 84, 0.12) 0%, rgba(36, 20, 12, 0.24) 36%, transparent 64%),
+    radial-gradient(circle at 50% 0%, rgba(110, 56, 26, 0.16) 0%, transparent 55%);
+}
+
+/* Semi-transparent dark brown glass card with thin copper border */
+.resq-glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(28, 18, 13, 0.72) 0%,
+    rgba(16, 11, 9, 0.82) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(242, 138, 75, 0.22);
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 220, 190, 0.06);
+}
+
+.resq-glass-card-hover {
+  transition:
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.resq-glass-card-hover:hover {
+  transform: translateY(-3px);
+  border-color: rgba(242, 138, 75, 0.48);
+  box-shadow:
+    0 16px 42px rgba(0, 0, 0, 0.55),
+    0 0 24px rgba(242, 138, 75, 0.12);
+}
+
+/* Primary filled copper-to-gold gradient pill button with soft glow */
+.resq-btn-primary {
+  background: linear-gradient(135deg, #F28A4B 0%, #D99A54 100%);
+  color: #140B06;
+  box-shadow:
+    0 0 26px rgba(242, 138, 75, 0.38),
+    inset 0 1px 0 rgba(255, 244, 230, 0.4);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms ease,
+    filter 180ms ease;
+}
+
+.resq-btn-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 0 34px rgba(242, 138, 75, 0.56),
+    inset 0 1px 0 rgba(255, 244, 230, 0.55);
+}
+
+.resq-btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Outline pill button used in navbar and secondary hero action */
+.resq-btn-outline {
+  background: rgba(18, 12, 9, 0.65);
+  border: 1px solid rgba(242, 138, 75, 0.55);
+  color: #ffffff;
+  backdrop-filter: blur(8px);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.resq-btn-outline:hover {
+  transform: translateY(-1px);
+  border-color: #F28A4B;
+  background: rgba(242, 138, 75, 0.12);
+  box-shadow: 0 0 20px rgba(242, 138, 75, 0.22);
+}
+
+/* Copper-to-gold gradient text highlight */
+.resq-gradient-text {
+  background: linear-gradient(95deg, #F28A4B 0%, #E7A158 55%, #F5BE7A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Keyframes for Hero SVG background elements */
+@keyframes resq-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes resq-bob-gentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes resq-pulse-hotspot {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.45);
+  }
+}
+
+@keyframes resq-drone-hover {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: translateY(-5px) translateX(4px);
+  }
+}
+
+@keyframes resq-water-shimmer {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.animate-resq-spin-slow {
+  animation: resq-spin-slow 48s linear infinite;
+  transform-origin: center;
+}
+
+.animate-resq-bob-1 {
+  animation: resq-bob-gentle 5.2s ease-in-out infinite;
+}
+
+.animate-resq-bob-2 {
+  animation: resq-bob-gentle 6.1s ease-in-out 0.8s infinite;
+}
+
+.animate-resq-bob-3 {
+  animation: resq-bob-gentle 5.7s ease-in-out 1.5s infinite;
+}
+
+.animate-resq-hotspot {
+  animation: resq-pulse-hotspot 2.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.animate-resq-drone {
+  animation: resq-drone-hover 4.4s ease-in-out infinite;
+}
+
+.animate-resq-shimmer {
+  animation: resq-water-shimmer 3.6s ease-in-out infinite;
+}
+
+/* Respect user's OS reduced-motion accessibility setting */
+@media (prefers-reduced-motion: reduce) {
+  .animate-resq-spin-slow,
+  .animate-resq-bob-1,
+  .animate-resq-bob-2,
+  .animate-resq-bob-3,
+  .animate-resq-hotspot,
+  .animate-resq-drone,
+  .animate-resq-shimmer {
+    animation: none !important;
+  }
+
+  .resq-glass-card-hover:hover,
+  .resq-btn-primary:hover,
+  .resq-btn-outline:hover {
+    transform: none !important;
+  }
+}
+
+/* Custom dark copper theme overrides for Leaflet map controls and popups */
+.resq-leaflet-container .leaflet-control-zoom a {
+  background-color: rgba(20, 12, 9, 0.9) !important;
+  color: #f5e6da !important;
+  border-color: rgba(242, 138, 75, 0.3) !important;
+}
+
+.resq-leaflet-container .leaflet-control-zoom a:hover {
+  background-color: rgba(242, 138, 75, 0.2) !important;
+  color: #ffffff !important;
+}
+
+.resq-leaflet-container .leaflet-popup-content-wrapper,
+.resq-leaflet-container .leaflet-popup-tip {
+  background: rgba(18, 11, 8, 0.95) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(242, 138, 75, 0.45) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65) !important;
+}
+
+.resq-leaflet-container .leaflet-popup-close-button {
+  color: #bdb5b0 !important;
+}
+
+.resq-leaflet-container .leaflet-control-attribution {
+  background: rgba(9, 7, 7, 0.78) !important;
+  color: #bdb5b0 !important;
+  font-size: 10px !important;
+}
+
+.resq-leaflet-container .leaflet-control-attribution a {
+  color: #d99a54 !important;
+}
+

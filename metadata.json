@@ -1,0 +1,6 @@
+{
+  "name": "ResQVision",
+  "description": "Agentic AI-powered Disaster Assessment and Flood Response System transforming satellite and drone intelligence into faster, smarter emergency response.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
